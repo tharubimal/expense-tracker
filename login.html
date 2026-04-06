@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form action="../Backend/login.php" method="POST">
+        <h2>Login</h2>
+
+        <input name="username" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+
+        <p class="message success" id="successMessage"></p>
+        <p class="message error" id="errorMessage"></p>
+
+        <a href="register.html">Create an account</a>
+    </form>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        if (params.get('success') === '1') {
+            successMessage.textContent = 'Account created successfully. Please log in.';
+        }
+
+        if (params.get('error') === '1') {
+            errorMessage.textContent = 'Invalid email or password.';
+        }
+    </script>
+</body>
+</html>
